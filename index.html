@@ -1,0 +1,398 @@
+<!doctype html>
+<!--
+  =====================================================================
+  LANDING · FRACCIONAMIENTO DE 2000 TERRENOS
+  ---------------------------------------------------------------------
+  Archivos:
+    index.html  → textos y estructura (este archivo)
+    styles.css  → estética (colores, tipografías, espacios)
+    app.js      → configuración (WhatsApp, tipo de cambio, cuotas) y lógica
+    lotes.json  → los 2000 lotes (reemplazalo por los datos reales)
+
+  Para editar textos: buscá los comentarios "EDITAR" en este archivo.
+  Lo que está entre [corchetes] es texto de ejemplo para completar.
+  Para las fotos: dentro de cada <div class="foto"> agregá
+    <img src="fotos/archivo.jpg" alt="Descripción de la foto">
+  y se verá en blanco y negro con grano suave automáticamente.
+  =====================================================================
+-->
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDITAR: título y descripción para Google -->
+  <title>[Nombre] · Terrenos en [Ciudad]</title>
+  <meta name="description" content="2000 terrenos en [Ciudad / Departamento]. Entrega accesible y cuotas en pesos.">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ 1. ENCABEZADO ============ -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <!-- EDITAR: nombre del proyecto -->
+      <a href="#inicio" class="marca">[Nombre]</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span>
+      </button>
+      <nav id="menu" class="menu" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#terrenos">Terrenos</a>
+        <a href="#financiacion">Financiación</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ 2. HERO ============ -->
+    <section class="hero" id="inicio">
+      <!-- FOTO: paisaje a pantalla completa. Agregá un <img> adentro. -->
+      <div class="foto foto--hero" data-label="Foto: paisaje de campo y horizonte" role="img" aria-label="Campo abierto con el horizonte al fondo"></div>
+
+      <div class="hero__contenido">
+        <p class="kicker">[Ciudad / Departamento]</p>
+        <h1>Un lugar para empezar</h1>
+        <p class="hero__sub">Terrenos amplios, con cielo abierto y tiempo para pensar lo que viene.</p>
+
+        <!-- Estos datos se completan solos desde lotes.json y app.js.
+             Si preferís escribirlos a mano, borrá el atributo data-dato. -->
+        <ul class="datos">
+          <li><span class="dato__label">Terrenos</span><span class="dato__valor" data-dato="total">2000</span></li>
+          <li><span class="dato__label">Desde</span><span class="dato__valor" data-dato="m2min">[XXX] m²</span></li>
+          <li><span class="dato__label">Entrega desde</span><span class="dato__valor" data-dato="entregamin">U$S [X.XXX]</span></li>
+          <li><span class="dato__label">Cuotas en pesos</span><span class="dato__valor" data-dato="cuotasmax">[X]</span></li>
+        </ul>
+
+        <a class="btn btn--claro" href="#terrenos">Ver terrenos</a>
+      </div>
+    </section>
+
+    <!-- ============ 3. EL PROYECTO ============ -->
+    <section class="seccion" id="proyecto">
+      <div class="contenedor dos-col">
+        <div class="texto-largo reveal">
+          <p class="kicker">El proyecto</p>
+          <h2>Tierra propia, a tu ritmo</h2>
+          <!-- EDITAR: texto del proyecto -->
+          <p>[Nombre] es un fraccionamiento de 2000 terrenos en [Ciudad / Departamento]. Calles abiertas, lotes amplios y mucho cielo.</p>
+          <p>Pensamos cada manzana para que tengas espacio, luz y silencio. Para construir tu casa ahora o dentro de unos años.</p>
+          <p>Sin apuro, con los papeles en regla y alguien que te acompaña en cada paso.</p>
+        </div>
+        <div class="foto foto--retrato reveal" data-label="Foto: camino de tierra" role="img" aria-label="Camino de tierra entre el pasto"></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. POR QUÉ ELEGIRNOS ============ -->
+    <section class="seccion seccion--gris" id="por-que">
+      <div class="contenedor">
+        <div class="seccion__cabeza reveal">
+          <p class="kicker">Por qué elegirnos</p>
+          <h2>Lo simple, bien hecho</h2>
+        </div>
+        <ul class="razones">
+          <li class="razon reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2A6.5 6.5 0 0 1 12 3.3a6.5 6.5 0 0 1 6.5 6.5C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>
+            <h3>Ubicación</h3>
+            <p>A [XX] minutos del centro de [Ciudad]. Cerca de todo, lejos del ruido.</p>
+          </li>
+          <li class="razon reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h3M7.5 16.5h6"/></svg>
+            <h3>Financiación a medida</h3>
+            <p>Una entrega accesible y cuotas en pesos. Elegís el plazo que te queda cómodo.</p>
+          </li>
+          <li class="razon reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M12 20v-8"/><path d="M12 12c0-3.5 2.5-6 6.5-6 0 3.8-2.6 6-6.5 6z"/><path d="M12 14.5c0-2.8-2-4.8-5.2-4.8 0 3 2.1 4.8 5.2 4.8z"/></svg>
+            <h3>Inversión a futuro</h3>
+            <p>La tierra no se gasta. Hoy es un lugar, y mañana es tu patrimonio.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 5. TERRENOS ============ -->
+    <section class="seccion" id="terrenos">
+      <div class="contenedor">
+        <div class="seccion__cabeza reveal">
+          <p class="kicker">Terrenos</p>
+          <h2>Elegí tu lugar</h2>
+          <p>Recorré el plano, filtrá por lo que buscás y tocá un lote para ver sus datos.</p>
+        </div>
+
+        <form class="filtros" id="filtros" role="search" aria-label="Filtrar lotes">
+          <label class="campo campo--buscar">Buscar lote
+            <input type="search" id="f-buscar" inputmode="numeric" autocomplete="off" placeholder="N.º de lote">
+          </label>
+          <label class="campo">Manzana
+            <select id="f-manzana"><option value="">Todas</option></select>
+          </label>
+          <label class="campo">Superficie
+            <select id="f-m2"><option value="">Todas</option></select>
+          </label>
+          <label class="campo">
+            <span class="campo__fila">Precio hasta <output id="f-precio-out"></output></span>
+            <input type="range" id="f-precio">
+          </label>
+          <label class="campo">Estado
+            <select id="f-estado">
+              <option value="">Todos</option>
+              <option value="disponible">Disponible</option>
+              <option value="reservado">Reservado</option>
+              <option value="vendido">Vendido</option>
+            </select>
+          </label>
+          <button type="reset" class="link">Limpiar</button>
+        </form>
+
+        <div class="plano-barra">
+          <ul class="leyenda" aria-label="Referencias">
+            <li><i class="l-disponible"></i>Disponible</li>
+            <li><i class="l-reservado"></i>Reservado</li>
+            <li><i class="l-vendido"></i>Vendido</li>
+          </ul>
+          <p class="conteo" id="conteo" aria-live="polite"></p>
+          <div class="zoom" role="group" aria-label="Acercar o alejar el plano">
+            <button type="button" id="zoom-menos" aria-label="Alejar">−</button>
+            <button type="button" id="zoom-mas" aria-label="Acercar">+</button>
+          </div>
+        </div>
+
+        <!-- Plano esquemático. Se dibuja desde lotes.json (ver app.js → dibujarPlano) -->
+        <div class="plano" id="plano">
+          <svg id="plano-svg" role="img" aria-label="Plano esquemático del fraccionamiento, con los lotes divididos por manzana. También podés usar el buscador o la lista de abajo."></svg>
+        </div>
+        <p class="pista">Usá + para acercar el plano y ver el número de cada lote.</p>
+
+        <div class="resultados">
+          <h3>Lotes que coinciden</h3>
+          <ul class="lista" id="lista"></ul>
+          <button type="button" class="btn" id="ver-mas">Ver más lotes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. FINANCIACIÓN ============ -->
+    <section class="seccion seccion--gris" id="financiacion">
+      <div class="contenedor">
+        <div class="seccion__cabeza reveal">
+          <p class="kicker">Financiación</p>
+          <h2>Hacé tus números</h2>
+          <p>Elegí un lote o un monto, la entrega y el plazo, y te mostramos una cuota aproximada.</p>
+        </div>
+
+        <div class="simulador reveal">
+          <form class="sim__form" id="sim" onsubmit="return false">
+            <fieldset class="segmento">
+              <legend class="campo">Calcular a partir de</legend>
+              <label><input type="radio" name="modo" value="lote" checked><span>Un lote</span></label>
+              <label><input type="radio" name="modo" value="monto"><span>Un monto</span></label>
+            </fieldset>
+
+            <label class="campo" id="sim-campo-lote">Número de lote
+              <input type="number" id="sim-lote" min="1" inputmode="numeric">
+              <small class="sim__info" id="sim-lote-info"></small>
+            </label>
+
+            <label class="campo" id="sim-campo-monto" hidden>Precio total (U$S)
+              <input type="number" id="sim-monto" min="0" step="100" inputmode="numeric" value="12000">
+            </label>
+
+            <label class="campo">
+              <span class="campo__fila">Entrega <output id="sim-entrega-out"></output></span>
+              <input type="range" id="sim-entrega" step="5">
+            </label>
+
+            <label class="campo">Cantidad de cuotas
+              <select id="sim-cuotas"></select>
+            </label>
+          </form>
+
+          <div class="sim__resultado" aria-live="polite">
+            <p class="kicker">Cuota estimada</p>
+            <p class="sim__cuota" id="sim-cuota">$ 0</p>
+            <p class="sim__equiv" id="sim-equiv"></p>
+            <dl class="filas">
+              <div><dt>Precio</dt><dd id="sim-precio">—</dd></div>
+              <div><dt>Entrega</dt><dd id="sim-entrega-usd">—</dd></div>
+              <div><dt>Saldo a financiar</dt><dd id="sim-saldo">—</dd></div>
+            </dl>
+            <a class="btn" href="#" data-wa="">Pedir una propuesta</a>
+          </div>
+        </div>
+
+        <!-- EDITAR: aclaración legal del simulador -->
+        <p class="letra-chica">Los valores son orientativos y no son una oferta. La cuota final depende del lote, de cómo se ajusten las cuotas en pesos y de las condiciones vigentes al momento de firmar. El cálculo usa un tipo de cambio de referencia. Consultanos y te mandamos una propuesta por escrito.</p>
+      </div>
+    </section>
+
+    <!-- ============ 7. UBICACIÓN ============ -->
+    <section class="seccion" id="ubicacion">
+      <div class="contenedor">
+        <div class="seccion__cabeza reveal">
+          <p class="kicker">Ubicación</p>
+          <h2>Cerca de lo que importa</h2>
+        </div>
+        <div class="ubicacion">
+          <!-- EDITAR: cambiá "q=Uruguay&z=7" por la dirección o coordenadas, ej: q=-34.90,-56.16&z=14 -->
+          <iframe class="mapa reveal" title="Mapa con la ubicación del fraccionamiento"
+            src="https://www.google.com/maps?q=Uruguay&z=7&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+          <div class="reveal">
+            <!-- EDITAR: distancias de referencia -->
+            <ul class="distancias">
+              <li><span>Centro de [Ciudad]</span><span>[X] km</span></li>
+              <li><span>Ruta [N.º]</span><span>[X] km</span></li>
+              <li><span>Escuela y liceo</span><span>[X] km</span></li>
+              <li><span>Supermercado</span><span>[X] km</span></li>
+              <li><span>Policlínica</span><span>[X] km</span></li>
+              <li><span>[Ciudad grande más cercana]</span><span>[X] km</span></li>
+            </ul>
+            <p class="direccion">[Camino / Ruta, km XX] · [Ciudad, Departamento]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. PREGUNTAS FRECUENTES ============ -->
+    <section class="seccion seccion--gris" id="preguntas">
+      <div class="contenedor">
+        <div class="seccion__cabeza reveal">
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2>Lo que más nos preguntan</h2>
+        </div>
+        <!-- EDITAR: preguntas y respuestas. Revisá los datos legales con tu escribano. -->
+        <div class="faq reveal">
+          <details>
+            <summary>¿Cómo es la escritura?</summary>
+            <p>Al firmar hacés un compromiso de compraventa, que queda inscripto y te protege desde el primer día. Cuando terminás de pagar, firmás la escritura ante escribano.</p>
+          </details>
+          <details>
+            <summary>¿Qué servicios tiene el fraccionamiento?</summary>
+            <p>Calles abiertas, [luz eléctrica, agua potable y alumbrado]. Te contamos en qué estado está cada servicio según la manzana.</p>
+          </details>
+          <details>
+            <summary>¿Cuándo puedo empezar a construir?</summary>
+            <p>Podés tomar posesión desde [la firma del compromiso]. Si querés, te orientamos con los permisos ante la Intendencia.</p>
+          </details>
+          <details>
+            <summary>¿Cómo reservo un lote?</summary>
+            <p>Escribinos por WhatsApp o dejanos tus datos. Con una seña de U$S [XXX], el lote queda reservado por [X] días mientras preparamos los papeles.</p>
+          </details>
+          <details>
+            <summary>¿Cómo se ajustan las cuotas en pesos?</summary>
+            <p>Las cuotas son en pesos y se ajustan [por IPC / en UI / son fijas]. Te lo dejamos por escrito antes de firmar, para que no haya sorpresas.</p>
+          </details>
+          <details>
+            <summary>¿Puedo visitar el lugar?</summary>
+            <p>Claro que sí. Coordinamos una visita cuando te quede bien, también los sábados. Caminar el terreno es la mejor forma de decidir.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. CONTACTO ============ -->
+    <section class="seccion" id="contacto">
+      <div class="contenedor">
+        <div class="seccion__cabeza reveal">
+          <p class="kicker">Contacto</p>
+          <h2>Hablemos con calma</h2>
+          <p>Dejanos tus datos y te escribimos, sin compromiso.</p>
+        </div>
+        <div class="contacto">
+          <form class="form reveal" id="form-contacto" novalidate>
+            <label class="campo">Nombre
+              <input type="text" name="nombre" autocomplete="name" required>
+            </label>
+            <label class="campo">Teléfono
+              <input type="tel" name="telefono" autocomplete="tel" inputmode="tel" required>
+            </label>
+            <label class="campo">Email
+              <input type="email" name="email" autocomplete="email">
+            </label>
+            <label class="campo">Lote de interés
+              <input type="text" name="lote" id="c-lote" placeholder="Opcional">
+            </label>
+            <label class="campo ancho">Mensaje
+              <textarea name="mensaje" rows="4"></textarea>
+            </label>
+            <div class="ancho form__pie">
+              <button type="submit" class="btn">Enviar</button>
+              <p class="form__estado" id="form-estado" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <!-- EDITAR: datos de contacto -->
+          <dl class="datos-contacto reveal">
+            <div><dt>Teléfono</dt><dd><a href="tel:+598XXXXXXXX">+598 [XX XXX XXX]</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:ventas@ejemplo.com">[ventas@ejemplo.com]</a></dd></div>
+            <div><dt>Oficina de ventas</dt><dd>[Dirección]<br>[Ciudad, Departamento]</dd></div>
+            <div><dt>Horario</dt><dd>[Lunes a sábado, de 9 a 18 h]</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 10. FOOTER ============ -->
+  <footer class="footer">
+    <div class="contenedor footer__grid">
+      <a href="#inicio" class="marca">[Nombre]</a>
+      <ul>
+        <li><a href="tel:+598XXXXXXXX">+598 [XX XXX XXX]</a></li>
+        <li><a href="mailto:ventas@ejemplo.com">[ventas@ejemplo.com]</a></li>
+        <li>[Dirección], [Ciudad]</li>
+      </ul>
+      <ul>
+        <!-- EDITAR: links a redes -->
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#" data-wa="">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div class="contenedor footer__legal">
+      <p>© 2026 [Nombre]</p>
+    </div>
+  </footer>
+
+  <!-- Ficha lateral del lote -->
+  <div class="ficha-fondo" id="ficha-fondo"></div>
+  <aside class="ficha" id="ficha" role="dialog" aria-labelledby="ficha-titulo" inert>
+    <button type="button" class="ficha__cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <p class="estado-pill" id="ficha-estado"></p>
+    <h3 class="ficha__titulo" id="ficha-titulo">Lote</h3>
+    <dl class="filas">
+      <div><dt>Manzana</dt><dd id="ficha-manzana"></dd></div>
+      <div><dt>Superficie</dt><dd id="ficha-m2"></dd></div>
+      <div><dt>Precio</dt><dd id="ficha-precio"></dd></div>
+      <div><dt>Entrega</dt><dd id="ficha-entrega"></dd></div>
+      <div><dt>Cuota estimada</dt><dd id="ficha-cuota"></dd></div>
+    </dl>
+    <p class="ficha__nota" id="ficha-nota"></p>
+    <a class="btn btn--bloque btn--lleno" id="ficha-wa" href="#" target="_blank" rel="noopener">Consultar por este lote</a>
+    <div class="ficha__links">
+      <button type="button" class="link" id="ficha-simular">Simular otra financiación</button>
+      <button type="button" class="link" id="ficha-llamar">Prefiero que me llamen</button>
+    </div>
+  </aside>
+
+  <div class="tip" id="tip" aria-hidden="true"></div>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa" href="#" data-wa="" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/></svg>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>
